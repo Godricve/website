@@ -1,0 +1,24 @@
+backend:
+  name: git-gateway
+  branch: main # Cambia a "master" si tu repositorio usa esa rama
+
+media_folder: "img/portfolio" # Carpeta donde se guardarán las fotos
+public_folder: "/img/portfolio"
+
+collections:
+  - name: "portfolio"
+    label: "Portafolio"
+    files:
+      - label: "Galería de Fotos"
+        name: "fotos"
+        file: "data/portfolio.json"
+        fields:
+          - label: "Fotos"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}} - {{fields.category}}"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Categoría", name: "category", widget: "select", options: ["Estudio", "Exterior", "Editorial"] }
+              - { label: "Imagen", name: "image", widget: "image" }
+              - { label: "Descripción corta (opcional)", name: "description", widget: "string", required: false }
